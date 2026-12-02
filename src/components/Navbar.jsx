@@ -1,185 +1,191 @@
-
 'use client'
 
 import { useState, useEffect } from 'react'
-import { FiMenu, FiX, FiDownload } from 'react-icons/fi'
-import { motion, AnimatePresence } from 'framer-motion'
-import Link from 'next/link'
+import { FiMenu, FiX, FiDownload, FiArrowUpRight } from 'react-icons/fi'
+import { PROFILE, downloadResume } from '@/data/portfolioData'
+
+const NAV_ITEMS = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Honors', href: '#honors' },
+  { name: 'Contact', href: '#contact' },
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-      
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact']
-      const current = sections.find(section => {
-        const element = document.getElementById(section)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          return rect.top <= 100 && rect.bottom >= 100
-        }
-        return false
+      const sectionIds = NAV_ITEMS.map((item) => item.href.slice(1))
+      const current = sectionIds.find((id) => {
+        const el = document.getElementById(id)
+        if (!el) return false
+        const rect = el.getBoundingClientRect()
+        return rect.top <= 120 && rect.bottom >= 120
       })
       if (current) setActiveSection(current)
     }
 
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ]
-
   const scrollToSection = (href) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+    const el = document.querySelector(href)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' })
       setIsOpen(false)
     }
   }
 
-  const downloadResume = () => {
-    const link = document.createElement('a')
-    link.href = '/resume.pdf'
-    link.download = 'Muhammad_Bilal_Saleem_Resume.pdf'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   return (
-    <motion.nav 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-sm border-b border-gray-200 dark:border-gray-800' 
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="flex items-center"
+    <header className="sticky top-0 z-50 bg-[#F5F2EA]/95 backdrop-blur-md border-b border-[#D1D1D1]">
+      <div className="max-w-[1232px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4 py-4">
+          {/* Trace Developer Brand Lockup with Noman Ali Colors */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToSection('#home')
+            }}
+            className="inline-flex items-center gap-3 group shrink-0"
           >
-            <Link 
-              href="#home" 
-              className="text-xl font-semibold text-gray-900 dark:text-white hover:text-blue-600 transition-colors duration-300"
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToSection('#home')
-              }}
-            >
-              <span className="font-bold text-blue-600">Bilal</span>Saleem
-              <span className="text-blue-600">.</span>
-            </Link>
-          </motion.div>
+            <span className="font-mono-code text-base font-bold text-[#004743] tracking-tight">
+              {PROFILE.monogram}
+            </span>
+            <span className="font-display text-lg font-bold tracking-[-0.03em] text-[#000000]">
+              {PROFILE.shortName}
+            </span>
+          </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navItems.map((item, index) => (
-              <motion.div
-                key={item.name}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <button
-                  onClick={() => scrollToSection(item.href)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                    activeSection === item.href.replace('#', '')
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                  }`}
-                >
-                  {item.name}
-                  {activeSection === item.href.replace('#', '') && (
-                    <motion.div
-                      layoutId="navbar-indicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-blue-400"
-                    />
-                  )}
-                </button>
-              </motion.div>
-            ))}
-            
-            {/* Resume Download Button */}
-            <motion.button
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.6 }}
-              onClick={downloadResume}
-              className="ml-4 flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-300 border border-blue-600"
-            >
-              <FiDownload size={16} />
-              Resume
-            </motion.button>
-          </div>
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
+            <ul className="flex items-center gap-5 list-none m-0 p-0">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.href.slice(1)
+                return (
+                  <li key={item.name}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        scrollToSection(item.href)
+                      }}
+                      className={`font-display text-sm font-semibold tracking-[-0.02em] py-1.5 transition-colors duration-200 ${
+                        isActive
+                          ? 'text-[#004743] underline decoration-2 underline-offset-[6px]'
+                          : 'text-[#535F5E] hover:text-[#000000]'
+                      }`}
+                    >
+                      {item.name}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
 
-          {/* Mobile menu button */}
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            aria-label="Toggle menu"
+            <div className="flex items-center gap-2.5 pl-2">
+              <button
+                type="button"
+                onClick={downloadResume}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#004743] text-[#FFFFFF] font-display text-sm font-bold hover:bg-[#00312E] transition-colors duration-200 cursor-pointer"
+              >
+                <FiDownload size={15} aria-hidden="true" />
+                <span>Resume</span>
+              </button>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToSection('#contact')
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#000000] text-[#000000] font-display text-sm font-bold hover:bg-[#000000] hover:text-[#FFFFFF] transition-colors duration-200"
+              >
+                <span>Get in touch</span>
+                <FiArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-[10px] border border-[#D1D1D1] text-[#000000] hover:bg-[#F0EDE4] transition-colors cursor-pointer"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
-            {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-          </motion.button>
+            {isOpen ? <FiX size={20} aria-hidden="true" /> : <FiMenu size={20} aria-hidden="true" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800"
-          >
-            <div className="px-4 py-3 space-y-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className={`block w-full text-left px-4 py-3 rounded-lg transition-colors duration-300 ${
-                    activeSection === item.href.replace('#', '')
-                      ? 'bg-blue-50 dark:bg-blue-900/10 text-blue-600 dark:text-blue-400'
-                      : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-              
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile"
+          className="lg:hidden bg-[#F5F2EA] border-t border-[#D1D1D1]"
+        >
+          <div className="max-w-[1232px] mx-auto px-4 py-4 space-y-2">
+            <ul className="space-y-1 list-none m-0 p-0">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.href.slice(1)
+                return (
+                  <li key={item.name}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        scrollToSection(item.href)
+                      }}
+                      className={`block px-3.5 py-2.5 rounded-[10px] font-display text-base font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-[#004743] text-[#FFFFFF]'
+                          : 'text-[#000000] hover:bg-[#F0EDE4]'
+                      }`}
+                    >
+                      {item.name}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
               <button
-                onClick={downloadResume}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300 mt-2"
+                type="button"
+                onClick={() => {
+                  downloadResume()
+                  setIsOpen(false)
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#004743] text-[#FFFFFF] font-display text-sm font-bold cursor-pointer"
               >
-                <FiDownload size={16} />
-                Download Resume
+                <FiDownload size={16} aria-hidden="true" />
+                <span>Download Resume</span>
               </button>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToSection('#contact')
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] border border-[#000000] text-[#000000] font-display text-sm font-bold"
+              >
+                <span>Get in touch</span>
+                <FiArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+          </div>
+        </nav>
+      )}
+    </header>
   )
 }

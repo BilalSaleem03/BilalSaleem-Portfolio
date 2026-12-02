@@ -1,185 +1,128 @@
-
-
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiBook, FiMapPin, FiGlobe, FiUsers, FiTarget, FiAward } from 'react-icons/fi'
+import { FiBookOpen, FiMapPin, FiGlobe } from 'react-icons/fi'
+import { PROFILE } from '@/data/portfolioData'
 
 export default function About() {
-  const cards = [
+  const details = [
     {
-      icon: <FiBook className="w-5 h-5" />,
-      title: "Education",
-      content: (
-        <>
-          <span className="font-medium">Bachelor of Computer Sciences</span><br />
-          COMSATS University Islamabad<br />
-          2023 - 2026
-        </>
-      )
+      icon: <FiBookOpen className="w-5 h-5" aria-hidden="true" />,
+      title: 'Education',
+      lines: [
+        PROFILE.degree,
+        `${PROFILE.university} · ${PROFILE.cgpa} CGPA`,
+        PROFILE.graduationPeriod,
+      ],
     },
     {
-      icon: <FiMapPin className="w-5 h-5" />,
-      title: "Contact",
-      content: (
-        <>
-          <span className="font-medium">Phone:</span> +92 3220656582<br />
-          <span className="font-medium">Email:</span> mr.bilalsaleem2003@gmail.com<br />
-          <span className="font-medium">Address:</span> Islamabad, Pakistan
-        </>
-      )
+      icon: <FiMapPin className="w-5 h-5" aria-hidden="true" />,
+      title: 'Direct Contact',
+      lines: [
+        PROFILE.email,
+        PROFILE.phone,
+        PROFILE.location,
+      ],
     },
     {
-      icon: <FiGlobe className="w-5 h-5" />,
-      title: "Languages",
-      content: (
-        <>
-          <span className="font-medium">English</span> - Professional<br />
-          <span className="font-medium">Urdu</span> - Native
-        </>
-      )
-    }
+      icon: <FiGlobe className="w-5 h-5" aria-hidden="true" />,
+      title: 'Languages',
+      lines: [
+        'English — Professional',
+        'Urdu — Native',
+      ],
+    },
   ]
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5
-      }
-    }
-  }
-
   return (
-    <section id="about" className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
+    <section id="about" className="bg-[#F5F2EA] text-[#000000] py-20 sm:py-24">
+      <div className="max-w-[1232px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top 2-Column Split inspired by Noman Ali About Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
+            transition={{ duration: 0.55 }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-7"
           >
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            <p className="font-script text-2xl sm:text-[1.85rem] text-[#004743] mb-2">
               About Me
-            </h2>
-            <div className="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
-            <p className="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-              Get to know more about my background, expertise, and professional journey
             </p>
-          </motion.div>
+            <h2 className="font-display font-normal tracking-[-0.04em] leading-[1.11] text-[clamp(2rem,4.2vw,3.75rem)] text-[#000000] mb-6">
+              Engineering <span className="font-semibold text-[#004743]">reliable systems</span> from backend to AI.
+            </h2>
 
-          <div className="grid lg:grid-cols-2 gap-12 mb-16">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-                    <FiUsers className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Leadership & Teamwork</h3>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      As the <span className="font-medium">Operations Manager of IEEE Computer Society</span>, 
-                      I lead teams to organize tech events and hackathons, developing strong leadership and organizational skills.
-                    </p>
-                  </div>
-                </div>
+            <div className="space-y-4 font-body text-base sm:text-[1.0625rem] leading-[1.75] text-[#535F5E] max-w-[60ch]">
+              {PROFILE.summaryParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-                    <FiTarget className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Technical Expertise</h3>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      Specializing in <span className="font-medium">MERN Stack development</span>, with hands-on 
-                      experience in AI/ML through internships. Passionate about building scalable applications.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-                    <FiAward className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">Continuous Learning</h3>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      Always eager to learn new technologies and methodologies while maintaining 
-                      expertise in full-stack web development and exploring AI advancements.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-8 border border-gray-200 dark:border-gray-700">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Background</h3>
-                <div className="space-y-6">
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Result-oriented Computer Science undergraduate specializing in full-stack web development and AI-driven automation. 
-                    
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Proficient in designing scalable backend architectures, robust frontend interfaces, and implementing secure authentication pipelines.
-                  </p>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    Adept at leveraging modern frameworks to engineer clean, maintainable, and highly efficient software solutions.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {cards.map((card, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                whileHover={{ y: -5 }}
-                className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-600 transition-all duration-300"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+            {/* Education / Contact / Languages Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 mt-8">
+              {details.map((card, idx) => (
+                <div
+                  key={card.title}
+                  className={`bg-[#FFFFFF] border border-[#D1D1D1] rounded-[20px] p-5 ${
+                    idx === 1 ? 'sm:col-span-5' : idx === 0 ? 'sm:col-span-4' : 'sm:col-span-3'
+                  }`}
+                >
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-[#F0EDE4] text-[#004743] mb-3.5">
                     {card.icon}
                   </div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white">{card.title}</h3>
+                  <h3 className="font-display text-base font-bold text-[#000000] mb-1.5">
+                    {card.title}
+                  </h3>
+                  <ul className="space-y-1 text-[13px] sm:text-sm text-[#535F5E] list-none m-0 p-0 [overflow-wrap:anywhere]">
+                    {card.lines.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                  {card.content}
-                </p>
-              </motion.div>
-            ))}
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right Column: Cutout Portrait Frame + Noman Ali Decorative Curved Arrow */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-end"
+          >
+            <div className="relative w-full max-w-[380px]">
+              {/* Subtle hand-drawn style curved arrow pointing toward text */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 96 64"
+                className="hidden lg:block absolute -left-14 top-8 w-20 h-14 text-[#004743]"
+                fill="none"
+              >
+                <path
+                  d="M84 48C56 44 36 30 14 14M14 14L27 12M14 14L18 27"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              <div className="rounded-[24px] bg-[#F0EDE4] border border-[#D1D1D1] p-3">
+                <div className="aspect-[4/4.3] w-full overflow-hidden rounded-[18px] bg-[#004743]">
+                  <img
+                    src="/images/bilal-profile.jpg"
+                    alt="Portrait of Muhammad Bilal Saleem"
+                    className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                </div>
+                <div className="pt-3 pb-1 px-2 flex items-center justify-between gap-2 text-xs font-mono-code text-[#535F5E]">
+                  <span>{PROFILE.location}</span>
+                  <span className="text-[#004743] font-semibold">Class of 2026</span>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

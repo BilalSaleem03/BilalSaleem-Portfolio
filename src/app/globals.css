@@ -1,28 +1,105 @@
 @import "tailwindcss";
-/* Add this to your globals.css */
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+
+:root {
+  --bg-cream: #f5f2ea;
+  --bg-cream-soft: #f0ede4;
+  --bg-white: #ffffff;
+  --bg-teal: #004743;
+  --bg-teal-deep: #00312e;
+  --ink-primary: #000000;
+  --ink-secondary: #535f5e;
+  --ink-muted: #616161;
+  --accent-lime: #c0f864;
+  --accent-sky: #6bd6f7;
+  --accent-emerald: #07ae4c;
+  --accent-magenta: #f176fa;
+  --border-light: #d1d1d1;
+  --border-subtle: #e4e4e4;
+  --hover-teal-tint: #c9d3d2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: clip;
   }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    text-wrap: balance;
   }
-  100% {
-    transform: translate(0px, 0px) scale(1);
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.font-script {
+  font-family: var(--font-script), cursive, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Noman Ali vertical fade gradient on large project index numerals (01-05) */
+.project-index-fade {
+  background: linear-gradient(0deg, #000000 12%, #f0ede4 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  background-color: var(--bg-teal);
+  color: var(--bg-white);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  inset-block-start: 1rem;
+  outline: 3px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+
+/* Accessible high-contrast keyboard focus ring */
+:where(a:any-link, button, input, textarea):focus-visible {
+  outline: 2.5px solid #07ae4c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
